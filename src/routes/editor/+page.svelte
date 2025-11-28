@@ -32,19 +32,19 @@
     }
 </script>
 
-<div class="flex flex-col h-screen w-full overflow-hidden bg-background">
+<div class="flex flex-col h-dvh w-full overflow-hidden bg-background">
     <!-- Top Bar -->
-    <TopBar
-        onUndo={() => editorState.undo()}
-        onRedo={() => editorState.redo()}
-    />
+    <div class="shrink-0">
+        <TopBar
+            onUndo={() => editorState.undo()}
+            onRedo={() => editorState.redo()}
+        />
+    </div>
 
     <!-- Context Toolbar (Desktop: Top, Mobile: Bottom) -->
-    <!-- We place it here for Desktop flow, but it uses absolute/fixed positioning or flex order for mobile? 
-         Actually, ContextToolbar has "hidden md:flex" for top part and "md:hidden" for bottom part.
-         So we can place it right after TopBar.
-    -->
-    <ContextToolbar />
+    <div class="shrink-0">
+        <ContextToolbar />
+    </div>
 
     <!-- Main Canvas Area -->
     <div class="flex-1 relative overflow-hidden bg-gray-100">
@@ -53,7 +53,11 @@
     </div>
 
     <!-- Bottom Toolbar (Hide on mobile if active object exists, because ContextToolbar takes its place) -->
-    <div class={editorState.activeObject ? "hidden md:block" : "block"}>
+    <div
+        class="shrink-0 {editorState.activeObject
+            ? 'hidden md:block'
+            : 'block'}"
+    >
         <BottomToolbar />
     </div>
 

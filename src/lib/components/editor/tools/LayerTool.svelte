@@ -250,7 +250,7 @@
 <div class="flex flex-col gap-2">
     <!-- Debug Info -->
     <div
-        class="text-xs text-red-500 p-2 border border-dashed bg-yellow-50 break-all"
+        class="text-xs text-red-500 p-2 border border-dashed bg-yellow-50 break-all hidden"
     >
         {debugInfo}
     </div>
